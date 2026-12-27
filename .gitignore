@@ -1,0 +1,11 @@
+# segredos e configurações locais
+.env
+.env.*
+.claude/
+.vscode/
+.playwright-cli/
+
+# sistema
+Thumbs.db
+desktop.ini
+.DS_Store

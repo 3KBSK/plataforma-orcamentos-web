@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<!-- Segurança: só carrega arquivos do próprio site -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGL: raspagem e restauração de pisos de madeira em São Paulo</title>
+<meta name="description" content="Raspagem e restauração de tacos e assoalhos em São Paulo e no litoral, há mais de 30 anos no mercado. Calcule seu orçamento na hora.">
+<!-- Demonstração: fora do Google. Apagar esta linha na versão final -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ÍCONES (lucide) -->
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-mensagem" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Principal">
+  <a href="#topo" class="logo"><img src="img/logo-nome.svg" width="368" height="196" alt="CGL, início"></a>
+  <button class="nav-toggle" id="btnMenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+    <svg class="icon icon-abrir" aria-hidden="true"><use href="#i-menu"/></svg>
+    <svg class="icon icon-fechar" aria-hidden="true"><use href="#i-fechar"/></svg>
+  </button>
+  <div class="menu" id="menu">
+    <ul class="abas" id="abas">
+      <li><a href="#topo">Início</a></li>
+      <li><a href="#calculadora">Calculadora</a></li>
+      <li><a href="#trabalhos">Trabalhos</a></li>
+      <li><a href="#atendimento">Atendimento</a></li>
+      <li><a href="#empresa">A empresa</a></li>
+    </ul>
+    <a href="#contato" class="nav-cta">Agendar visita</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="hero-content">
+    <h1>Raspagem e restauração de tacos e assoalhos</h1>
+    <p>Há mais de 30 anos no mercado, a CGL recupera pisos de madeira em São&nbsp;Paulo e no litoral, com acabamento em Sinteco ou Bona. Calcule seu orçamento na hora.</p>
+    <div class="hero-actions">
+      <a href="#calculadora" class="btn btn-primary">Calcular orçamento</a>
+      <a href="#trabalhos" class="btn btn-secondary">Ver trabalhos</a>
+    </div>
+  </div>
+
+  <img class="hero-logo" src="img/logo.svg" width="718" height="636" fetchpriority="high" alt="CGL: transformando pisos, preservando histórias">
+</section>
+
+<!-- CALCULADORA -->
+<section id="calculadora">
+  <h2 class="section-title">Calcule seu orçamento</h2>
+  <p class="section-sub">Sinteco e Bona são acabamentos que protegem a madeira. Não sabe qual escolher? Na visita técnica, recomendamos o mais adequado.</p>
+  <!-- Demonstração: apagar esta linha na versão final -->
+  <p class="aviso aviso-demo">Site de demonstração. Os preços são ilustrativos e não valem como orçamento.</p>
+
+  <div class="calc-painel">
+    <form class="calc-form" id="formCalc" novalidate>
+      <fieldset class="form-group" id="grupoMaterial" aria-describedby="erroMaterial">
+        <legend>Acabamento</legend>
+        <label class="opcao">
+          <input type="radio" name="material" value="Sinteco">
+          <span class="opcao-nome">Sinteco</span>
+          <span class="opcao-preco"><span data-preco="Sinteco">R$&nbsp;75,00</span>/m²</span>
+          <span class="opcao-texto">Verniz de alta resistência para tráfego intenso. Realça o desenho da madeira.</span>
+        </label>
+        <label class="opcao">
+          <input type="radio" name="material" value="Bona">
+          <span class="opcao-nome">Bona</span>
+          <span class="opcao-preco"><span data-preco="Bona">R$&nbsp;85,00</span>/m²</span>
+          <span class="opcao-texto">Sistema sueco de tratamento. Dura mais e resiste melhor a riscos e manchas.</span>
+        </label>
+        <p class="error-msg" id="erroMaterial" role="alert"></p>
+      </fieldset>
+
+      <div class="form-group">
+        <label for="area">Área do piso, em m²</label>
+        <input type="text" id="area" maxlength="20" placeholder="Ex.: 45,5" inputmode="decimal" autocomplete="off" aria-describedby="erroArea ajudaArea">
+        <p class="error-msg" id="erroArea" role="alert"></p>
+        <p class="ajuda" id="ajudaArea">Multiplique o comprimento pela largura: 7,5 × 6 = 45 m². A área mínima cobrada é de 30 m².</p>
+      </div>
+
+      <button class="btn btn-primary calc-btn" id="btnCalcular" type="submit"><span class="calc-btn-texto">Calcular orçamento</span></button>
+    </form>
+
+    <div class="calc-result" id="resultado">
+      <p class="result-vazio">Escolha o acabamento e informe a área para ver o valor.</p>
+
+      <div class="result-conteudo">
+        <div role="status">
+          <div class="result-label">Total estimado</div>
+          <div class="result-value" id="resTotal"></div>
+        </div>
+        <a class="btn btn-primary result-whatsapp ima" id="resWhatsapp" href="#contato" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-mensagem"/></svg>Agendar visita gratuita
+        </a>
+        <p class="ajuda">Abre o WhatsApp com os dados do orçamento já preenchidos.</p>
+        <p class="aviso">Tem algum taco solto ou quebrado? Avise o prestador na conversa e, se puder, mande fotos. O prazo do serviço também é combinado por lá.</p>
+        <dl class="result-breakdown">
+          <div class="breakdown-row"><dt>Acabamento</dt><dd id="resMaterial"></dd></div>
+          <div class="breakdown-row"><dt>Área informada</dt><dd id="resArea"></dd></div>
+          <div class="breakdown-row"><dt>Área cobrada</dt><dd id="resAreaCobrada"></dd></div>
+          <div class="breakdown-row"><dt>Valor por m²</dt><dd id="resPrecoM2"></dd></div>
+        </dl>
+        <p class="result-alert" id="resAlerta" hidden>Sua área é menor que a mínima, então o cálculo usa 30 m².</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRABALHOS (fotos enviadas pela CGL) -->
+<section id="trabalhos">
+  <h2 class="section-title">Pisos restaurados pela CGL</h2>
+
+  <div class="galeria">
+    <figure>
+      <img src="img/obra-espinha-de-peixe-1200.webp" srcset="img/obra-espinha-de-peixe-640.webp 640w, img/obra-espinha-de-peixe-1200.webp 1200w" sizes="(max-width: 860px) calc(100vw - 40px), 422px" width="1200" height="1500" loading="lazy" alt="Piso de tacos em espinha de peixe, com brilho, refletindo a luz do cômodo">
+      <figcaption>Tacos em espinha de peixe</figcaption>
+    </figure>
+    <figure>
+      <img src="img/obra-tacos-paralelos-1200.webp" srcset="img/obra-tacos-paralelos-640.webp 640w, img/obra-tacos-paralelos-1200.webp 1200w" sizes="(max-width: 860px) calc(100vw - 40px), 422px" width="1200" height="1500" loading="lazy" alt="Quarto com piso de tacos paralelos em vários tons de madeira, refletindo a janela">
+      <figcaption>Tacos paralelos</figcaption>
+    </figure>
+    <figure>
+      <img src="img/obra-tacos-blocos-1024.webp" srcset="img/obra-tacos-blocos-640.webp 640w, img/obra-tacos-blocos-1024.webp 1024w" sizes="(max-width: 860px) calc(100vw - 40px), 422px" width="1024" height="1280" loading="lazy" alt="Sala com piso de tacos em blocos, em tom escuro e com brilho">
+      <figcaption>Tacos em blocos</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ATENDIMENTO -->
+<section id="atendimento" class="duas-colunas">
+  <h2 class="section-title">Do orçamento à garantia</h2>
+
+  <ol class="etapas">
+    <li>
+      <h3>Orçamento no site</h3>
+      <p>Você informa o acabamento e a área e vê o valor na hora.</p>
+    </li>
+    <li>
+      <h3>Visita técnica gratuita</h3>
+      <p>Avaliamos o estado do piso, recomendamos o tratamento adequado e fazemos o orçamento presencial.</p>
+    </li>
+    <li>
+      <h3>Raspagem e acabamento</h3>
+      <p>Nossa equipe raspa o piso e aplica Sinteco ou Bona. Você acompanha e tira dúvidas pelo WhatsApp.</p>
+    </li>
+    <li>
+      <h3>Garantia de 12 meses</h3>
+      <p>Todos os serviços têm garantia documentada.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- EMPRESA -->
+<section id="empresa" class="duas-colunas">
+  <h2 class="section-title">Mais de 30 anos no mercado</h2>
+
+  <dl class="ficha">
+    <div><dt>O que fazemos</dt><dd>Raspagem e restauração de tacos e assoalhos, com acabamento fino</dd></div>
+    <div><dt>Como trabalhamos</dt><dd>Sem sujeira, com profissionais especializados e atenção durante todo o processo</dd></div>
+    <div><dt>Onde atendemos</dt><dd>Todas as regiões de São Paulo e o litoral</dd></div>
+    <div><dt>Prazo</dt><dd>Combinado direto com o prestador, pelo WhatsApp</dd></div>
+  </dl>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="duas-colunas">
+  <div>
+    <h2 class="section-title">Agende a visita técnica</h2>
+    <p class="section-sub">Conte para a gente como está o seu piso. Se puder, mande o bairro, a área aproximada e fotos.</p>
+  </div>
+  <div class="contato-acao">
+    <!-- Demonstração: número fictício. Sem número, o link deixa a pessoa escolher o contato -->
+    <p class="contato-numero">(00) 00000-0000</p>
+    <a href="https://wa.me/?text=Ol%C3%A1!%20Quero%20agendar%20uma%20visita%20t%C3%A9cnica%20para%20o%20meu%20piso.%0A%0ATacos%20soltos%20ou%20quebrados%3A%20" id="btnContato" class="btn btn-primary ima" target="_blank" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#i-mensagem"/></svg>Falar no WhatsApp
+    </a>
+    <p class="aviso">Tem algum taco solto ou quebrado? Avise o prestador na conversa e, se puder, mande fotos. O prazo do serviço também é combinado por lá.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer>
+  <div>
+    <p class="rodape-nome">CGL</p>
+    <p>Raspagem e restauração de pisos de madeira em São Paulo e no litoral</p>
+  </div>
+  <ul>
+    <li><a href="#calculadora">Calculadora</a></li>
+    <li><a href="#trabalhos">Trabalhos</a></li>
+    <li><a href="#atendimento">Atendimento</a></li>
+    <li><a href="#empresa">A empresa</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <div>
+    <p>© 2026 CGL</p>
+    <p>Demonstração criada por Erik Garcia</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
