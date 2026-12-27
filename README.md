@@ -2,7 +2,9 @@
 
 Site de orçamento feito com HTML, CSS e JavaScript puros. O visitante informa a área e o acabamento, vê uma estimativa e segue para o contato com o resumo já preenchido no WhatsApp.
 
-[Ver a demonstração](https://3kbsk.github.io/plataforma-orcamentos-web/) (ainda não publicada)
+[Ver a demonstração](https://3kbsk.github.io/plataforma-orcamentos-web/)
+
+![Tela inicial do site, com o título, a chamada para calcular e o logo](docs/tela-inicial.png)
 
 ![Calculadora funcionando: escolha do acabamento, área e cálculo do orçamento](docs/calculo.gif)
 
