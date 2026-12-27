@@ -2,6 +2,8 @@
 
 Proposta de site para a CGL, empresa de raspagem e restauração de pisos de madeira em São Paulo. O visitante calcula uma estimativa pela área e pelo acabamento e continua a conversa no WhatsApp com os dados já preenchidos.
 
+**[Ver o site no ar](https://3kbsk.github.io/cgl-pisos/)**
+
 ![Calculadora com o acabamento Bona, área de 45,5 m² e total estimado de R$ 3.867,50](docs/calculadora.png)
 
 > [!NOTE]
