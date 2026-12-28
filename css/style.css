@@ -422,7 +422,10 @@ h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
 .ficha div:first-child { padding-top: 0; }
 .ficha dt { color: var(--text-2); }
 .ficha dd { font-weight: 500; }
-
+.avaliar { margin-top: 40px; padding: 24px; background: var(--soft); border-radius: 12px; }
+.avaliar h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
+.avaliar p { margin: 8px 0 20px; color: var(--text-2); }
+.avaliar-estrela { width: 28px; height: 28px; color: var(--accent); margin-bottom: 12px; }
 /* ── CONTATO ── */
 #contato { background: var(--soft); border-top: 1px solid var(--line); }
 .contato-acao .aviso { flex-basis: 100%; margin-top: 0; background: var(--card); }
