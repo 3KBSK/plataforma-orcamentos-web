@@ -135,7 +135,7 @@ const IMA = { alcance: 56, maxX: 14, maxY: 10 };
 const limitar = (v, max) => Math.max(-max, Math.min(max, v));
 
 // "area" é o trecho da página em que o movimento do mouse é observado
-function criarIma(botao, area, bloqueado = () => false) {
+function criarIma(botao, area, bloqueado = () => false, forca = 1) {
   const texto = botao.querySelector(".calc-btn-texto");
   const mover = (x, y) => {
     botao.style.translate = x || y ? `${x.toFixed(1)}px ${y.toFixed(1)}px` : "";
@@ -154,8 +154,9 @@ function criarIma(botao, area, bloqueado = () => false) {
     const dx = e.clientX - (r.left - tx + meiaL);
     const dy = e.clientY - (r.top - ty + meiaA);
 
-    if (Math.abs(dx) > meiaL + IMA.alcance || Math.abs(dy) > meiaA + IMA.alcance) return soltar();
-    mover(limitar(dx / meiaL, 1) * IMA.maxX, limitar(dy / (meiaA + IMA.alcance), 1) * IMA.maxY);
+    const alcance = IMA.alcance * forca;
+    if (Math.abs(dx) > meiaL + alcance || Math.abs(dy) > meiaA + alcance) return soltar();
+    mover(limitar(dx / meiaL, 1) * IMA.maxX * forca, limitar(dy / (meiaA + alcance), 1) * IMA.maxY * forca);
   });
   area.addEventListener("pointerleave", soltar);
   return soltar;
@@ -163,6 +164,7 @@ function criarIma(botao, area, bloqueado = () => false) {
 
 const soltarIma = criarIma(btnCalcular, form, () => calculando);
 criarIma($("resWhatsapp"), resultado);
+criarIma($("btnAvaliar"), $("cardAvaliar"), undefined, 1.6); // ímã mais forte: é o chamado principal da seção
 criarIma($("btnContato"), $("contato"));
 
 // Depois do primeiro cálculo, o valor acompanha o formulário
