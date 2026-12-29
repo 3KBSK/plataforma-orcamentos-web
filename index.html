@@ -49,7 +49,7 @@
 <section class="hero" id="topo">
   <div class="hero-content">
     <h1>Raspagem e restauração de tacos e assoalhos</h1>
-    <p>Há mais de 30 anos no mercado, a CGL recupera pisos de madeira em São&nbsp;Paulo e no litoral, com acabamento em Sinteco ou Bona. Calcule seu orçamento na hora.</p>
+    <p>Há mais de 30 anos no mercado, a CGL recupera pisos de madeira em São&nbsp;Paulo e no litoral, com acabamento tipo Bona ou tipo Sinteco. Calcule seu orçamento na hora.</p>
     <div class="hero-actions">
       <a href="#calculadora" class="btn btn-primary">Calcular orçamento</a>
       <a href="#trabalhos" class="btn btn-secondary">Ver trabalhos</a>
@@ -62,7 +62,7 @@
 <!-- CALCULADORA -->
 <section id="calculadora">
   <h2 class="section-title">Calcule seu orçamento</h2>
-  <p class="section-sub">Sinteco e Bona são acabamentos que protegem a madeira. Não sabe qual escolher? Na visita técnica, recomendamos o mais adequado.</p>
+  <p class="section-sub">Os dois acabamentos protegem a madeira. A principal diferença está na base do verniz: água ou solvente. Não sabe qual escolher? Na visita técnica, recomendamos o mais adequado.</p>
   <!-- Demonstração: apagar esta linha na versão final -->
   <p class="aviso aviso-demo">Site de demonstração. Os preços são ilustrativos e não valem como orçamento.</p>
 
@@ -71,25 +71,26 @@
       <fieldset class="form-group" id="grupoMaterial" aria-describedby="erroMaterial">
         <legend>Acabamento</legend>
         <label class="opcao">
-          <input type="radio" name="material" value="Sinteco">
-          <span class="opcao-nome">Sinteco</span>
-          <span class="opcao-preco"><span data-preco="Sinteco">R$&nbsp;75,00</span>/m²</span>
-          <span class="opcao-texto">Verniz de alta resistência para tráfego intenso. Realça o desenho da madeira.</span>
+          <input type="radio" name="material" value="Tipo Bona">
+          <span class="opcao-nome">Tipo Bona</span>
+          <span class="opcao-preco"><span data-preco="Tipo Bona">R$&nbsp;95,00</span>/m²</span>
+          <span class="opcao-texto">Verniz à base de água. Tem pouco cheiro, seca mais rápido e altera menos a cor natural da madeira.</span>
         </label>
         <label class="opcao">
-          <input type="radio" name="material" value="Bona">
-          <span class="opcao-nome">Bona</span>
-          <span class="opcao-preco"><span data-preco="Bona">R$&nbsp;85,00</span>/m²</span>
-          <span class="opcao-texto">Sistema sueco de tratamento. Dura mais e resiste melhor a riscos e manchas.</span>
+          <input type="radio" name="material" value="Tipo Sinteco">
+          <span class="opcao-nome">Tipo Sinteco</span>
+          <span class="opcao-preco"><span data-preco="Tipo Sinteco">R$&nbsp;85,00</span>/m²</span>
+          <span class="opcao-texto">Verniz à base de solvente. Escurece e aquece o tom da madeira, mas tem cheiro forte e pede mais tempo de secagem, com o ambiente ventilado.</span>
         </label>
         <p class="error-msg" id="erroMaterial" role="alert"></p>
       </fieldset>
 
       <div class="form-group">
         <label for="area">Área do piso, em m²</label>
-        <input type="text" id="area" maxlength="20" placeholder="Ex.: 45,5" inputmode="decimal" autocomplete="off" aria-describedby="erroArea ajudaArea">
+        <p class="area-minima" id="areaMinima"><strong>Área mínima: 30 m².</strong> Pisos menores são cobrados como 30 m².</p>
+        <input type="text" id="area" maxlength="20" placeholder="Ex.: 45,5" inputmode="decimal" autocomplete="off" aria-describedby="areaMinima erroArea ajudaArea">
         <p class="error-msg" id="erroArea" role="alert"></p>
-        <p class="ajuda" id="ajudaArea">Multiplique o comprimento pela largura: 7,5 × 6 = 45 m². A área mínima cobrada é de 30 m².</p>
+        <p class="ajuda" id="ajudaArea">Multiplique o comprimento pela largura: 7,5 × 6 = 45 m².</p>
       </div>
 
       <button class="btn btn-primary calc-btn" id="btnCalcular" type="submit"><span class="calc-btn-texto">Calcular orçamento</span></button>
@@ -155,7 +156,7 @@
     </li>
     <li>
       <h3>Raspagem e acabamento</h3>
-      <p>Nossa equipe raspa o piso e aplica Sinteco ou Bona. Você acompanha e tira dúvidas pelo WhatsApp.</p>
+      <p>Nossa equipe raspa o piso e aplica o acabamento tipo Bona ou tipo Sinteco. Você acompanha e tira dúvidas pelo WhatsApp.</p>
     </li>
     <li>
       <h3>Garantia de 12 meses</h3>

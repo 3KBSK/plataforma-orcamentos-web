@@ -47,8 +47,8 @@ total = preço por m² × maior valor entre a área informada e a área mínima
 
 Com os valores padrão (área mínima de 30 m²):
 
-- 20 m² com Sinteco: cobra 30 m², total R$ 2.250,00
-- 45,5 m² com Bona: cobra 45,5 m², total R$ 3.867,50
+- 20 m² com Tipo Sinteco: cobra 30 m², total R$ 2.550,00
+- 45,5 m² com Tipo Bona: cobra 45,5 m², total R$ 4.322,50
 
 Área vazia, zero, negativa, em formato inválido ou acima de `AREA_MAXIMA` não gera total e mostra uma mensagem de erro.
 
@@ -70,9 +70,9 @@ Para testar com um servidor local, use `npx serve .`.
 
 As configurações ficam no início de `js/script.js`:
 
-- `materiais`: acabamentos e preço por m² (Sinteco 75, Bona 85). Os preços aparecem sozinhos na página.
+- `materiais`: acabamentos e preço por m² (Tipo Bona 95, Tipo Sinteco 85). Os preços aparecem sozinhos na página.
 - `WHATSAPP_NUM`: número de destino, no formato 55 + DDD + número. Vazio, o visitante escolhe o contato.
-- `AREA_MINIMA`: área mínima cobrada, em m² (padrão 30).
+- `AREA_MINIMA`: área mínima cobrada, em m² (padrão 30). Ao mudar, atualize também os textos com "30 m²" no `index.html`.
 - `AREA_MAXIMA`: acima desse valor, o orçamento é feito em conversa (padrão 2000).
 - `TEMPO_CALCULO`: duração da animação do botão, em milissegundos (padrão 1100).
 

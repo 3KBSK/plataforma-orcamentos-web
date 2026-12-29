@@ -1,5 +1,5 @@
 // PREÇOS POR m²: mude só aqui. As opções da calculadora se atualizam sozinhas.
-const materiais = { "Sinteco": 75.00, "Bona": 85.00 };
+const materiais = { "Tipo Bona": 95.00, "Tipo Sinteco": 85.00 };
 const WHATSAPP_NUM = ""; // demonstração: vazio, a pessoa escolhe o contato. Formato: 55 + DDD + número
 const AREA_MINIMA = 30;
 const AREA_MAXIMA = 2000; // acima disso, o orçamento é feito em conversa

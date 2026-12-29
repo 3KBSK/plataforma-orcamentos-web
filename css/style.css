@@ -309,6 +309,9 @@ h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
 .form-group input[type="text"].invalido,
 .invalido .opcao { border-color: var(--error); }
 
+.area-minima { margin-bottom: 8px; padding: 8px 12px; background: var(--soft); border-radius: 8px; font-size: 15px; line-height: 20px; }
+.area-minima strong { font-weight: 600; }
+
 .ajuda { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--text-2); }
 
 .error-msg { margin-top: 8px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--error); }
