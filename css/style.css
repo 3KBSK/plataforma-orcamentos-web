@@ -520,6 +520,10 @@ footer a:hover { color: var(--text); text-decoration: underline; }
     padding: 12px var(--gutter) 20px;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
+    /* celular deitado: o menu rola em vez de sair da tela */
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
   }
 
   .menu.aberto { display: flex; }
@@ -535,7 +539,8 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 
   .hero, .duas-colunas { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .hero { padding-block: 104px 48px; }
-  .hero p { margin: 20px 0 28px; font-size: 19px; line-height: 30px; }
+  .hero h1 { font-size: clamp(32px, 9vw, 56px); }
+  .hero p { max-width: 560px; margin: 20px 0 28px; font-size: clamp(17px, 4.6vw, 19px); line-height: 1.58; }
   .hero-logo { justify-self: center; max-width: 440px; }
   .galeria { flex-direction: column; height: auto; gap: 16px; margin-top: 32px; }
   .galeria figure { flex: none; aspect-ratio: 4 / 5; }
@@ -548,4 +553,24 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   .ficha div { grid-template-columns: minmax(0, 1fr); }
 
   footer { flex-direction: column; }
+}
+
+/* tablet: as três fotos continuam lado a lado */
+@media (min-width: 600px) and (max-width: 860px) {
+  .galeria { flex-direction: row; height: 440px; gap: 12px; }
+  .galeria figure { flex: 1; aspect-ratio: auto; }
+  .galeria figure:hover, .galeria figure:focus-visible { flex-grow: 2.4; }
+  .galeria figcaption { padding: 48px 12px 14px; font-size: 16px; line-height: 22px; }
+}
+
+/* celular: botão do topo ocupa a largura toda */
+@media (max-width: 599px) {
+  .btn-grande { width: 100%; }
+  .cresce.btn-grande:hover { scale: 1.02; }
+}
+
+/* celular pequeno: o preço desce para a linha de baixo do nome */
+@media (max-width: 379px) {
+  .opcao-nome { white-space: nowrap; }
+  .opcao-preco { grid-column: 2 / -1; justify-self: start; }
 }
