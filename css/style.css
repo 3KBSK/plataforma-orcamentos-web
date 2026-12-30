@@ -224,9 +224,9 @@ section { padding: 96px var(--margem); }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.hero-logo {
+.hero-tacos {
   width: 100%;
-  max-width: 560px;
+  max-width: 500px;
   height: auto;
   justify-self: end;
   animation: entrar 400ms 60ms var(--ease) both;
@@ -514,7 +514,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   .hero, .duas-colunas { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .hero { padding-block: 104px 48px; }
   .hero p { margin: 16px 0 24px; font-size: 17px; line-height: 26px; }
-  .hero-logo { justify-self: center; max-width: 440px; }
+  .hero-tacos { justify-self: center; max-width: 440px; }
   .galeria { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
 
   .calc-painel { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
