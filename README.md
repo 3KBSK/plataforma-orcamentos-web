@@ -33,7 +33,7 @@ Dados relidos no fim da animação: o botão vira barra de progresso por 1,1 seg
 
 Animação sem deslocamento: o botão usa `clip-path`, então o restante da página não se move.
 
-Segurança: a Content Security Policy aceita apenas arquivos do próprio site, sem scripts ou estilos embutidos no HTML.
+Segurança: a Content Security Policy aceita apenas arquivos do próprio site e a fonte vinda do Fontshare, sem scripts ou estilos embutidos no HTML.
 
 Acessibilidade: navegação completa por teclado, erros ligados aos campos com `aria-invalid` e animações desligadas quando o sistema pede menos movimento.
 
@@ -97,7 +97,7 @@ index.html    página única
 css/          estilos
 js/           cálculo, validação, menu e animações
 img/          logo e fotos em WebP
-fonts/        Instrument Sans e licença OFL
+fonts/        Instrument Sans (reserva) e licença OFL
 docs/         imagens deste README
 ```
 
@@ -105,7 +105,7 @@ docs/         imagens deste README
 
 ## Tecnologias
 
-HTML5, CSS3 e JavaScript (ES2022), sem frameworks. Ícones Lucide e fonte Instrument Sans, hospedada no próprio projeto.
+HTML5, CSS3 e JavaScript (ES2022), sem frameworks. Ícones Lucide e fonte General Sans, carregada do Fontshare, com a Instrument Sans hospedada no projeto como reserva.
 
 <br>
 
@@ -113,4 +113,4 @@ HTML5, CSS3 e JavaScript (ES2022), sem frameworks. Ícones Lucide e fonte Instru
 
 Desenvolvido por Erik Garcia ([@3KBSK](https://github.com/3KBSK)), com apoio de IA (Claude Code).
 
-A fonte Instrument Sans usa a licença SIL OFL 1.1 ([fonts/OFL.txt](fonts/OFL.txt)). As fotos em `img/` pertencem a uma empresa real e são usadas apenas para demonstração.
+A fonte General Sans é da Indian Type Foundry e usa a [ITF Free Font License](https://www.fontshare.com/licenses/itf-ffl). A fonte Instrument Sans usa a licença SIL OFL 1.1 ([fonts/OFL.txt](fonts/OFL.txt)). As fotos em `img/` pertencem a uma empresa real e são usadas apenas para demonstração.
