@@ -103,7 +103,7 @@ p { text-wrap: pretty; }
 }
 
 .logo { display: block; padding: 8px 0; }
-.logo img { width: auto; height: 28px; }
+.logo img { width: auto; height: 32px; }
 
 .menu { display: flex; align-items: center; gap: 16px; }
 
