@@ -30,7 +30,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { scroll-behavior: smooth; scroll-padding-top: 52px; }
 
 body {
   font-family: 'Instrument Sans', sans-serif;
@@ -96,17 +96,25 @@ p { text-wrap: pretty; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 64px;
+  height: 52px;
   padding: 0 var(--margem);
   /* piso visto de cima: 3 fileiras de tábuas, repetidas na horizontal */
-  background: #e3c69d url("../img/piso-barra.svg") repeat-x center top / 960px 63px;
+  background: #e3c69d url("../img/piso-barra.svg") repeat-x center top / 777px 51px;
   border-bottom: 1px solid var(--line);
 }
 
-.logo { display: block; padding: 8px 0; }
-.logo img { width: auto; height: 32px; }
+.logo { display: block; padding: 6px 0; }
+.logo img { width: auto; height: 28px; }
 
 .menu { display: flex; align-items: center; gap: 16px; }
+
+/* tela larga: o cartão das abas fica no centro da barra */
+@media (min-width: 861px) {
+  .nav { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 16px; }
+  .logo { justify-self: start; }
+  .nav-cta { justify-self: end; }
+  .menu { display: contents; }
+}
 
 /* abas: a marca branca (::before) desliza até a opção; posição e largura vêm do JavaScript */
 .abas {
@@ -484,7 +492,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 
   .menu {
     position: absolute;
-    inset: 64px 0 auto;
+    inset: 52px 0 auto;
     display: none;
     flex-direction: column;
     align-items: stretch;
