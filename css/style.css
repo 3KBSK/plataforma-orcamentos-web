@@ -98,7 +98,8 @@ p { text-wrap: pretty; }
   align-items: center;
   height: 64px;
   padding: 0 var(--margem);
-  background: var(--bg);
+  /* piso visto de cima: 3 fileiras de tábuas, repetidas na horizontal */
+  background: #e3c69d url("../img/piso-barra.svg") repeat-x center top / 960px 63px;
   border-bottom: 1px solid var(--line);
 }
 
