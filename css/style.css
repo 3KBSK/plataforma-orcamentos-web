@@ -77,7 +77,7 @@ p { text-wrap: pretty; }
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms var(--ease), transform 150ms var(--ease);
+  transition: background-color 150ms var(--ease), transform 150ms var(--ease), scale 200ms var(--ease);
 }
 
 .btn:active { transform: scale(0.98); }
@@ -123,9 +123,9 @@ p { text-wrap: pretty; }
   bottom: 4px;
   left: 0;
   width: var(--aba-largura, 0);
-  background: var(--card);
+  background: #cf9f6f url("../img/taco-aba.webp") center / cover;
   border-radius: 6px;
-  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 225, 0.6), inset 0 -2px 0 rgba(74, 40, 12, 0.35), 0 2px 4px rgba(31, 27, 22, 0.24);
   opacity: 0;
   transform: translateX(var(--aba-x, 0));
 }
@@ -162,7 +162,7 @@ p { text-wrap: pretty; }
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 150ms var(--ease);
+  transition: background-color 150ms var(--ease), scale 200ms var(--ease);
 }
 
 .nav-cta:hover { background: var(--accent-hover); }
@@ -190,8 +190,8 @@ section { padding: 96px var(--margem); }
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 80px;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 64px;
   align-items: center;
   padding-block: 112px 80px;
 }
@@ -199,7 +199,7 @@ section { padding: 96px var(--margem); }
 .hero-content { animation: entrar 400ms var(--ease) both; }
 
 .hero h1 {
-  font-size: clamp(36px, 4vw, 56px);
+  font-size: clamp(40px, 5.2vw, 76px);
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.025em;
@@ -207,10 +207,10 @@ section { padding: 96px var(--margem); }
 }
 
 .hero p {
-  max-width: 456px;
-  margin: 24px 0 32px;
-  font-size: 18px;
-  line-height: 28px;
+  max-width: 580px;
+  margin: 28px 0 36px;
+  font-size: 22px;
+  line-height: 34px;
   color: var(--text-2);
 }
 
@@ -323,10 +323,10 @@ h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
 .calc-painel:has(.calc-result.visible) .calc-btn { background: var(--card); border-color: rgba(31, 27, 22, 0.44); color: var(--text); }
 .calc-painel:has(.calc-result.visible) .calc-btn:hover { background: var(--raised); }
 
-.ima { transition: background-color 150ms var(--ease), transform 150ms var(--ease), translate 300ms var(--ease); }
+.ima { transition: background-color 150ms var(--ease), transform 150ms var(--ease), translate 300ms var(--ease), scale 200ms var(--ease); }
 
 /* botão ímã: o deslocamento (translate) vem do JavaScript; o texto anda um pouco mais que o botão */
-.calc-btn { position: relative; transition: background-color 150ms var(--ease), transform 150ms var(--ease), translate 300ms var(--ease), clip-path 300ms var(--ease); clip-path: inset(-8px round 8px); }
+.calc-btn { position: relative; transition: background-color 150ms var(--ease), transform 150ms var(--ease), translate 300ms var(--ease), clip-path 300ms var(--ease), scale 200ms var(--ease); clip-path: inset(-8px round 8px); }
 .calc-btn-texto { position: relative; transition: translate 300ms var(--ease), opacity 150ms var(--ease); }
 
 /* botão que vira barra de progresso: o recorte afina o botão sem mexer no resto da página */
@@ -391,9 +391,32 @@ h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
 .aviso-demo { width: fit-content; background: var(--card); border: 1px solid var(--line); }
 
 /* ── TRABALHOS ── */
-.galeria { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
-.galeria img { width: 100%; height: auto; border-radius: 4px; }
-.galeria figcaption { margin-top: 12px; color: var(--text-2); }
+/* portfólio: painéis lado a lado; o que recebe o mouse se abre */
+.galeria { display: flex; gap: 12px; height: 580px; margin-top: 40px; }
+.galeria figure {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  counter-increment: obra;
+  transition: flex-grow 500ms var(--ease);
+}
+.galeria { counter-reset: obra; }
+.galeria figure:hover, .galeria figure:focus-visible { flex-grow: 2.4; }
+.galeria img { width: 100%; height: 100%; object-fit: cover; transition: scale 700ms var(--ease); }
+.galeria figure:hover img, .galeria figure:focus-visible img { scale: 1.05; }
+.galeria figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 64px 20px 20px;
+  background: linear-gradient(transparent, rgba(20, 14, 8, 0.82));
+  color: #fff;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.galeria figcaption::before { content: counter(obra, decimal-leading-zero); display: block; font-size: 14px; line-height: 20px; font-weight: 500; opacity: 0.8; }
 
 /* ── ATENDIMENTO ── */
 #atendimento {
@@ -463,6 +486,13 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   from { opacity: 0; transform: translateY(8px); }
 }
 
+.btn-grande { height: 56px; padding-inline: 28px; font-size: 18px; }
+
+@media (hover: hover) {
+  .cresce:hover { scale: 1.08; }
+  .calc-btn.cresce:hover, .result-whatsapp.cresce:hover { scale: 1.03; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -498,16 +528,17 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   .abas { flex-direction: column; }
   .abas::before { display: none; }
   .abas a { padding: 10px 12px; font-size: 16px; }
-  .abas a[aria-current] { background: var(--card); box-shadow: 0 1px 2px rgba(31, 27, 22, 0.16); }
+  .abas a[aria-current] { background: #cf9f6f url("../img/taco-aba.webp") center / cover; box-shadow: 0 1px 2px rgba(31, 27, 22, 0.16); }
   .nav-cta { height: 48px; justify-content: center; font-size: 16px; }
 
   section { padding-block: 64px; }
 
   .hero, .duas-colunas { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .hero { padding-block: 104px 48px; }
-  .hero p { margin: 16px 0 24px; font-size: 17px; line-height: 26px; }
+  .hero p { margin: 20px 0 28px; font-size: 19px; line-height: 30px; }
   .hero-logo { justify-self: center; max-width: 440px; }
-  .galeria { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
+  .galeria { flex-direction: column; height: auto; gap: 16px; margin-top: 32px; }
+  .galeria figure { flex: none; aspect-ratio: 4 / 5; }
 
   .calc-painel { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
   .calc-form, .calc-result { padding: 20px; }
