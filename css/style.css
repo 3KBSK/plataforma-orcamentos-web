@@ -30,10 +30,10 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 52px; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
 body {
-  font-family: 'General Sans', 'Instrument Sans', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 16px;
   line-height: 24px;
   background: var(--bg);
@@ -96,24 +96,16 @@ p { text-wrap: pretty; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 52px;
+  height: 64px;
   padding: 0 var(--margem);
-  /* piso visto de cima: 3 fileiras de tábuas, repetidas na horizontal */
-  background: #e3c69d url("../img/piso-barra.svg") repeat-x center top / 777px 51px;
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
-.logo { padding: 10px 0; font-size: 24px; line-height: 24px; font-weight: 600; letter-spacing: 0.02em; color: var(--accent); text-decoration: none; }
+.logo { display: block; padding: 8px 0; }
+.logo img { width: auto; height: 28px; }
 
 .menu { display: flex; align-items: center; gap: 16px; }
-
-/* tela larga: o cartão das abas fica no centro da barra */
-@media (min-width: 861px) {
-  .nav { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 16px; }
-  .logo { justify-self: start; }
-  .nav-cta { justify-self: end; }
-  .menu { display: contents; }
-}
 
 /* abas: a marca branca (::before) desliza até a opção; posição e largura vêm do JavaScript */
 .abas {
@@ -224,9 +216,9 @@ section { padding: 96px var(--margem); }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.hero-taco {
+.hero-logo {
   width: 100%;
-  max-width: 500px;
+  max-width: 560px;
   height: auto;
   justify-self: end;
   animation: entrar 400ms 60ms var(--ease) both;
@@ -491,7 +483,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 
   .menu {
     position: absolute;
-    inset: 52px 0 auto;
+    inset: 64px 0 auto;
     display: none;
     flex-direction: column;
     align-items: stretch;
@@ -514,7 +506,7 @@ footer a:hover { color: var(--text); text-decoration: underline; }
   .hero, .duas-colunas { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .hero { padding-block: 104px 48px; }
   .hero p { margin: 16px 0 24px; font-size: 17px; line-height: 26px; }
-  .hero-taco { justify-self: center; max-width: 440px; }
+  .hero-logo { justify-self: center; max-width: 440px; }
   .galeria { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
 
   .calc-painel { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }

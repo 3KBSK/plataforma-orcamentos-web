@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<!-- Segurança: só carrega arquivos do próprio site e a fonte do Fontshare -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://api.fontshare.com; font-src 'self' https://cdn.fontshare.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- Segurança: só carrega arquivos do próprio site -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CGL: raspagem e restauração de pisos de madeira em São Paulo</title>
 <meta name="description" content="Raspagem e restauração de tacos e assoalhos em São Paulo e no litoral, há mais de 30 anos no mercado. Calcule seu orçamento na hora.">
@@ -12,8 +12,6 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<!-- General Sans: a licença não permite guardar o arquivo em repositório público -->
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
@@ -28,7 +26,7 @@
 
 <!-- NAV -->
 <nav class="nav" aria-label="Principal">
-  <a href="#topo" class="logo" aria-label="CGL, início">CGL</a>
+  <a href="#topo" class="logo"><img src="img/logo-nome.svg" width="368" height="196" alt="CGL, início"></a>
   <button class="nav-toggle" id="btnMenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
     <svg class="icon icon-abrir" aria-hidden="true"><use href="#i-menu"/></svg>
     <svg class="icon icon-fechar" aria-hidden="true"><use href="#i-fechar"/></svg>
@@ -58,7 +56,7 @@
     </div>
   </div>
 
-  <img class="hero-taco" src="img/taco.webp" width="720" height="720" fetchpriority="high" alt="Taco de madeira apoiado em uma das pontas, com sombra">
+  <img class="hero-logo" src="img/logo.svg" width="718" height="636" fetchpriority="high" alt="CGL: transformando pisos, preservando histórias">
 </section>
 
 <!-- CALCULADORA -->
